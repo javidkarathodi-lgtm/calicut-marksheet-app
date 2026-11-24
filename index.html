@@ -274,11 +274,14 @@
   }
   .course-row {
     display: flex;
-    align-items: flex-end;
-    margin-bottom: 6px;
+    align-items: flex-start;
+    margin-bottom: 5px;
     font-size: 10.5px;
     width: 100%;
     gap: 4px;
+  }
+  .course-row span {
+    padding-top: 2px;
   }
   .course-input {
     flex: 1;
@@ -287,14 +290,19 @@
     border-bottom: 1.5px solid #000;
     outline: none;
     background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 9.8px;
     font-weight: bold;
+    line-height: 1.25;
     padding: 1px 2px;
-    white-space: nowrap;
+    resize: none;
     overflow: hidden;
+    height: 26px;
+    word-wrap: break-word;
+    white-space: pre-wrap;
   }
 
-  /* Table styling - Expanded Row Heights (27.5px) to Fill the Page Naturally */
+  /* Table styling - Balanced Row Heights (26.5px) so 2-line Course fits 100% on A4 */
   table {
     width: 100%;
     border-collapse: collapse;
@@ -305,7 +313,7 @@
     border: 1px solid #000;
     padding: 0px 4px;
     text-align: center;
-    height: 27.5px;
+    height: 26.5px;
     font-size: 11px;
   }
   th {
@@ -351,7 +359,7 @@
     font-weight: bold;
     text-align: left;
     padding-left: 6px;
-    height: 27.5px;
+    height: 26.5px;
     background-color: #f8fafc;
   }
 
@@ -483,7 +491,7 @@
     border-color: #2563eb;
     background: #eff6ff;
   }
-  .mob-reg { flex: 1.3; }
+  .mob-reg { flex: 1.3; text-transform: uppercase; }
   .mob-mark { flex: 0.7; text-align: center; }
   .mob-words { flex: 1.4; font-weight: 800; color: #0f172a; font-size: 11.5px; padding-left: 4px; }
 
@@ -621,7 +629,7 @@
         <option value="AN" selected>AN</option>
       </select>
     </div>
-    <input type="text" id="mob-course" placeholder="Course Code & Name" oninput="syncFromMobileMeta()">
+    <textarea id="mob-course" rows="2" placeholder="Course Code & Name (Auto-wraps or press Enter for 2nd line)" oninput="syncFromMobileMeta()" style="padding:10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13.5px; width:100%; font-weight:600; font-family:inherit; resize:vertical;"></textarea>
   </div>
 
   <div id="mobile-rows-list"></div>
@@ -673,7 +681,7 @@
       </div>
       <div class="course-row">
         <span>Course</span>
-        <input type="text" id="course-orig" class="course-input" value="" oninput="syncMeta('course', this.value)">
+        <textarea id="course-orig" class="course-input" rows="2" oninput="syncMeta('course', this.value)"></textarea>
       </div>
 
       <table>
@@ -752,7 +760,7 @@
       </div>
       <div class="course-row">
         <span>Course</span>
-        <input type="text" id="course-dup" class="course-input" readonly>
+        <textarea id="course-dup" class="course-input" rows="2" readonly></textarea>
       </div>
 
       <table>
@@ -893,11 +901,27 @@
     inputEl.style.fontSize = size + 'px';
   }
 
+  function fitCourseTextarea(el) {
+    if (!el) return;
+    const val = el.value || '';
+    // Allow 2 full lines comfortably at 9.5px; only shrink slightly if extremely long (>110 chars)
+    if (val.length > 135) {
+      el.style.fontSize = '8px';
+      el.style.lineHeight = '1.15';
+    } else if (val.length > 105) {
+      el.style.fontSize = '8.8px';
+      el.style.lineHeight = '1.2';
+    } else {
+      el.style.fontSize = '9.6px';
+      el.style.lineHeight = '1.25';
+    }
+  }
+
   function fitAllHeaders() {
     autoFitInput(document.getElementById('sem-orig'), 10.5, 7);
     autoFitInput(document.getElementById('sem-dup'), 10.5, 7);
-    autoFitInput(document.getElementById('course-orig'), 10, 6.2);
-    autoFitInput(document.getElementById('course-dup'), 10, 6.2);
+    fitCourseTextarea(document.getElementById('course-orig'));
+    fitCourseTextarea(document.getElementById('course-dup'));
   }
 
   function applyExamPreset(semText) {
@@ -937,7 +961,7 @@
     for (let i = 1; i <= numRows; i++) {
       let trO = document.createElement('tr');
       trO.innerHTML = `
-        <td><input type="text" class="reg-input" id="orig-reg-${i}" onfocus="autoFillRegPrefix(${i}, 'orig')" onclick="autoFillRegPrefix(${i}, 'orig')" oninput="syncRow(${i}, 'reg', this.value)" onpaste="handleRegPaste(event, ${i})" onkeydown="handleEnterNav(event, ${i}, 'reg')"></td>
+        <td><input type="text" class="reg-input" id="orig-reg-${i}" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" onfocus="autoFillRegPrefix(${i}, 'orig')" onclick="autoFillRegPrefix(${i}, 'orig')" oninput="syncRow(${i}, 'reg', this.value)" onpaste="handleRegPaste(event, ${i})" onkeydown="handleEnterNav(event, ${i}, 'reg')"></td>
         <td><input type="text" inputmode="numeric" class="fig-input" id="orig-fig-${i}" oninput="syncRow(${i}, 'fig', this.value)" onkeydown="handleEnterNav(event, ${i}, 'fig')"></td>
         <td><input type="text" class="words-input" id="orig-words-${i}" readonly tabindex="-1"></td>
       `;
@@ -955,7 +979,7 @@
       mobRow.className = 'mobile-row';
       mobRow.innerHTML = `
         <span>${i}</span>
-        <input type="text" class="mob-reg" id="mob-reg-${i}" placeholder="Reg No" onfocus="autoFillRegPrefix(${i}, 'mob')" onclick="autoFillRegPrefix(${i}, 'mob')" oninput="updateFromMobile(${i}, 'reg', this.value)" onpaste="handleRegPaste(event, ${i})" onkeydown="handleMobileEnterNav(event, ${i}, 'reg')">
+        <input type="text" class="mob-reg" id="mob-reg-${i}" placeholder="Reg No" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" onfocus="autoFillRegPrefix(${i}, 'mob')" onclick="autoFillRegPrefix(${i}, 'mob')" oninput="updateFromMobile(${i}, 'reg', this.value)" onpaste="handleRegPaste(event, ${i})" onkeydown="handleMobileEnterNav(event, ${i}, 'reg')">
         <input type="text" inputmode="numeric" class="mob-mark" id="mob-fig-${i}" placeholder="Mark" oninput="updateFromMobile(${i}, 'fig', this.value)" onkeydown="handleMobileEnterNav(event, ${i}, 'fig')">
         <div class="mob-words" id="mob-words-${i}"></div>
       `;
@@ -1058,11 +1082,13 @@
 
       if (val !== "") speakEnteredMark(val, words);
     } else if (type === 'reg') {
-      val = val.toUpperCase();
-      document.getElementById(`orig-reg-${rowIdx}`).value = val;
-      document.getElementById(`dup-reg-${rowIdx}`).value = val;
+      let cleanVal = val.replace(/\s+/g, '').toUpperCase();
+      let origEl = document.getElementById(`orig-reg-${rowIdx}`);
+      if (origEl && origEl.value !== cleanVal) origEl.value = cleanVal;
+      let dupEl = document.getElementById(`dup-reg-${rowIdx}`);
+      if (dupEl && dupEl.value !== cleanVal) dupEl.value = cleanVal;
       let mobReg = document.getElementById(`mob-reg-${rowIdx}`);
-      if (mobReg) mobReg.value = val;
+      if (mobReg && mobReg.value !== cleanVal) mobReg.value = cleanVal;
     }
   }
 
@@ -1079,10 +1105,13 @@
 
       if (val !== "") speakEnteredMark(val, words);
     } else if (type === 'reg') {
-      val = val.toUpperCase();
-      document.getElementById(`mob-reg-${rowIdx}`).value = val;
-      document.getElementById(`orig-reg-${rowIdx}`).value = val;
-      document.getElementById(`dup-reg-${rowIdx}`).value = val;
+      let cleanVal = val.replace(/\s+/g, '').toUpperCase();
+      let mobReg = document.getElementById(`mob-reg-${rowIdx}`);
+      if (mobReg && mobReg.value !== cleanVal) mobReg.value = cleanVal;
+      let origEl = document.getElementById(`orig-reg-${rowIdx}`);
+      if (origEl && origEl.value !== cleanVal) origEl.value = cleanVal;
+      let dupEl = document.getElementById(`dup-reg-${rowIdx}`);
+      if (dupEl && dupEl.value !== cleanVal) dupEl.value = cleanVal;
     }
   }
 
@@ -1230,23 +1259,37 @@
     clone.style.boxShadow = 'none';
     document.body.appendChild(clone);
 
-    const origInputs = sheet.querySelectorAll('input, select');
-    const cloneInputs = clone.querySelectorAll('input, select');
+    const origInputs = sheet.querySelectorAll('input, select, textarea');
+    const cloneInputs = clone.querySelectorAll('input, select, textarea');
     origInputs.forEach((origEl, idx) => {
       const cloneEl = cloneInputs[idx];
-      const span = document.createElement('span');
+      const span = document.createElement(origEl.tagName === 'TEXTAREA' ? 'div' : 'span');
       const val = origEl.tagName === 'SELECT' ? origEl.options[origEl.selectedIndex].text : origEl.value;
       span.textContent = val;
       const cs = window.getComputedStyle(origEl);
-      span.style.display = 'inline-block';
-      span.style.width = cs.width;
-      span.style.fontSize = cs.fontSize;
-      span.style.fontWeight = cs.fontWeight;
-      span.style.textAlign = cs.textAlign;
-      span.style.borderBottom = cs.borderBottom;
-      span.style.padding = cs.padding;
-      span.style.whiteSpace = 'nowrap';
-      span.style.overflow = 'hidden';
+      if (origEl.tagName === 'TEXTAREA') {
+        span.style.flex = '1';
+        span.style.minWidth = '0';
+        span.style.minHeight = cs.height;
+        span.style.fontSize = cs.fontSize;
+        span.style.fontWeight = cs.fontWeight;
+        span.style.lineHeight = cs.lineHeight;
+        span.style.textAlign = 'left';
+        span.style.borderBottom = cs.borderBottom;
+        span.style.padding = cs.padding;
+        span.style.whiteSpace = 'pre-wrap';
+        span.style.wordBreak = 'break-word';
+      } else {
+        span.style.display = 'inline-block';
+        span.style.width = cs.width;
+        span.style.fontSize = cs.fontSize;
+        span.style.fontWeight = cs.fontWeight;
+        span.style.textAlign = cs.textAlign;
+        span.style.borderBottom = cs.borderBottom;
+        span.style.padding = cs.padding;
+        span.style.whiteSpace = 'nowrap';
+        span.style.overflow = 'hidden';
+      }
       cloneEl.parentNode.replaceChild(span, cloneEl);
     });
 
@@ -1262,7 +1305,7 @@
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF('p', 'mm', 'a4');
       
-      // Save exact form state in PDF metadata so uploading this PDF later restores 100% of fields cleanly!
+      // Save exact form state in PDF metadata AND as an uncompressed trailing PDF comment so re-uploading NEVER fails!
       const statePayload = collectMarkSheetState();
       const encodedState = 'CU_MARKSHEET_DATA:' + btoa(unescape(encodeURIComponent(JSON.stringify(statePayload))));
       pdf.setProperties({
@@ -1273,7 +1316,24 @@
       });
 
       pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
-      pdf.save(filename);
+
+      // Append raw ASCII comment to PDF bytes so it is guaranteed intact regardless of jsPDF encoding
+      const pdfBytes = new Uint8Array(pdf.output('arraybuffer'));
+      const commentStr = `\n%${encodedState}\n`;
+      const commentBytes = new TextEncoder().encode(commentStr);
+      const finalBytes = new Uint8Array(pdfBytes.length + commentBytes.length);
+      finalBytes.set(pdfBytes, 0);
+      finalBytes.set(commentBytes, pdfBytes.length);
+
+      const blob = new Blob([finalBytes], { type: 'application/pdf' });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
     } catch (err) {
       console.error(err);
       window.print();
@@ -1288,23 +1348,27 @@
   function collectMarkSheetState() {
     const rows = [];
     for (let i = 1; i <= numRows; i++) {
+      const origReg = (document.getElementById(`orig-reg-${i}`)?.value || '').trim();
+      const mobReg = (document.getElementById(`mob-reg-${i}`)?.value || '').trim();
+      const origFig = (document.getElementById(`orig-fig-${i}`)?.value || '').trim();
+      const mobFig = (document.getElementById(`mob-fig-${i}`)?.value || '').trim();
       rows.push({
-        reg: document.getElementById(`orig-reg-${i}`).value || '',
-        fig: document.getElementById(`orig-fig-${i}`).value || ''
+        reg: (origReg || mobReg).toUpperCase(),
+        fig: origFig || mobFig
       });
     }
     return {
-      v: 1,
-      qp: document.getElementById('qp-orig').value || '',
-      sem: document.getElementById('sem-orig').value || 'Fifth Semester FYUG',
-      month: document.getElementById('exam-month-orig').value || 'November',
+      v: 2,
+      qp: document.getElementById('qp-orig').value || document.getElementById('mob-qp').value || '',
+      sem: document.getElementById('sem-orig').value || document.getElementById('mob-sem-select').value || 'Fifth Semester FYUG',
+      month: document.getElementById('exam-month-orig').value || document.getElementById('mob-month-input').value || 'November',
       yr: document.getElementById('exam-yr-orig').value || '26',
-      course: document.getElementById('course-orig').value || '',
-      addl: document.getElementById('addl-orig').value || '',
-      chief: document.getElementById('chief-orig').value || '',
-      chair: document.getElementById('chair-orig').value || '',
-      date: document.getElementById('date-orig').value || '',
-      session: document.getElementById('session-orig').value || 'AN',
+      course: document.getElementById('course-orig').value || document.getElementById('mob-course').value || '',
+      addl: document.getElementById('addl-orig').value || document.getElementById('mob-addl').value || '',
+      chief: document.getElementById('chief-orig').value || document.getElementById('mob-chief').value || '',
+      chair: document.getElementById('chair-orig').value || document.getElementById('mob-chair').value || '',
+      date: document.getElementById('date-orig').value || document.getElementById('mob-date').value || '',
+      session: document.getElementById('session-orig').value || document.getElementById('mob-session').value || 'AN',
       rows: rows
     };
   }
@@ -1313,7 +1377,7 @@
   function applyMarkSheetState(data) {
     if (!data) return;
     const prevVoice = voiceEnabled;
-    voiceEnabled = false; // Temporarily silence speech while loading rows
+    voiceEnabled = false;
 
     try {
       initTables();
@@ -1332,9 +1396,15 @@
       if (Array.isArray(data.rows)) {
         data.rows.forEach((r, idx) => {
           const rowNum = idx + 1;
-          if (rowNum <= numRows) {
-            if (r.reg) syncRow(rowNum, 'reg', r.reg);
-            if (r.fig !== undefined && r.fig !== '') syncRow(rowNum, 'fig', String(r.fig));
+          if (rowNum <= numRows && r) {
+            const regVal = (r.reg || '').toString().trim().toUpperCase();
+            const figVal = (r.fig !== undefined && r.fig !== null) ? r.fig.toString().trim() : '';
+            if (regVal) {
+              syncRow(rowNum, 'reg', regVal);
+            }
+            if (figVal !== '') {
+              syncRow(rowNum, 'fig', figVal);
+            }
           }
         });
       }
@@ -1358,10 +1428,10 @@
       const arrayBuffer = await file.arrayBuffer();
       const uint8 = new Uint8Array(arrayBuffer);
 
-      // Method 1: Check for embedded CU_MARKSHEET_DATA payload inside the PDF file bytes
+      // Method 1: Read embedded CU_MARKSHEET_DATA payload from trailing PDF comment or metadata
       const rawLatin = new TextDecoder('latin1').decode(uint8);
       const marker = 'CU_MARKSHEET_DATA:';
-      const markerIdx = rawLatin.indexOf(marker);
+      const markerIdx = rawLatin.lastIndexOf(marker);
       if (markerIdx !== -1) {
         const afterMarker = rawLatin.slice(markerIdx + marker.length);
         const b64Match = afterMarker.match(/^([A-Za-z0-9+/=]+)/);
@@ -1370,26 +1440,28 @@
             const jsonStr = decodeURIComponent(escape(atob(b64Match[1])));
             const parsed = JSON.parse(jsonStr);
             applyMarkSheetState(parsed);
-            alert('✅ Mark sheet loaded! You can now edit any Register Number, Mark, or Examiner detail and download the updated PDF.');
+            const loadedCount = Array.isArray(parsed.rows) ? parsed.rows.filter(r => r.reg || r.fig).length : 0;
+            alert(`✅ Mark sheet loaded successfully! (${loadedCount} student entries restored). You can now edit any Register Number, Mark, or Examiner detail and download the updated PDF.`);
             return;
           } catch (e) {
-            console.warn('Embedded metadata parse failed, falling back to PDF text extraction:', e);
+            console.warn('Embedded metadata parse failed, trying fallback:', e);
           }
         }
       }
 
-      // Method 2: Fallback using pdf.js for PDFs that have selectable text or older exports
+      // Method 2: Fallback using pdf.js for older PDFs
       if (window.pdfjsLib) {
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
         const pdfDoc = await pdfjsLib.getDocument({ data: uint8 }).promise;
         const meta = await pdfDoc.getMetadata().catch(() => null);
         const subj = (meta && meta.info && (meta.info.Subject || meta.info.Keywords)) || '';
         if (subj.includes(marker)) {
-          const b64 = subj.split(marker)[1].trim();
+          const b64 = subj.split(marker)[1].replace(/\s+/g, '');
           const jsonStr = decodeURIComponent(escape(atob(b64)));
           const parsed = JSON.parse(jsonStr);
           applyMarkSheetState(parsed);
-          alert('✅ Mark sheet loaded! You can now edit any details and download the updated PDF.');
+          const loadedCount = Array.isArray(parsed.rows) ? parsed.rows.filter(r => r.reg || r.fig).length : 0;
+          alert(`✅ Mark sheet loaded! (${loadedCount} student entries restored). You can now edit any details and download the updated PDF.`);
           return;
         }
 
@@ -1400,15 +1472,15 @@
 
         if (fullText.length > 20) {
           const parsedFallback = parseTextFromPdf(fullText);
-          if (parsedFallback.rows.length > 0 || parsedFallback.qp || parsedFallback.course) {
+          if (parsedFallback.rows.length > 0) {
             applyMarkSheetState(parsedFallback);
-            alert('✅ Mark sheet data extracted! Please double-check all fields before downloading.');
+            alert(`✅ Mark sheet data extracted! (${parsedFallback.rows.length} student entries restored). Please double-check all fields before downloading.`);
             return;
           }
         }
       }
 
-      alert('⚠️ Could not extract editable text from this PDF (it may be an older image-only PDF). Please enter the details once, and any PDF downloaded from now on can be re-uploaded and edited anytime!');
+      alert('⚠️ This PDF was saved before the Edit feature was added, so it does not contain editable student rows. Please enter the details once and download a new PDF—any PDF downloaded from now on will load all Register Numbers & Marks when uploaded!');
     } catch (err) {
       console.error(err);
       alert('❌ Error reading PDF file. Please try again.');
@@ -1480,3 +1552,4 @@
 
 </body>
 </html>
+```[cite: 15]
