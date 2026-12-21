@@ -822,39 +822,34 @@
 <div class="developer-footer">
   <span>💻 Designed & Developed by <a href="https://in.linkedin.com/in/javidkarathodi" target="_blank" rel="noopener noreferrer" class="dev-name" style="text-decoration:none; border-bottom: 1px dashed #38bdf8;">Javid Karathodi</a></span>
   <span style="color:#475569;">|</span>
-  <button type="button" onclick="openUpiModal()" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 7px 15px; border-radius: 999px; font-weight: 800; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35);">☕ Support Me / Buy Me a Chai</button>
+  <button type="button" onclick="openUpiModal()" style="background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none; padding: 7px 15px; border-radius: 999px; font-weight: 800; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 3px 10px rgba(249, 115, 22, 0.35);">🍗 Oru Mandhi-kku Ullathu</button>
 </div>
 
-<!-- UPI Support Modal (Zero Fees Direct Bank Transfer via GPay / PhonePe / Paytm) -->
+<!-- Fun UPI Mandhi Support Modal (No QR Code, Direct GPay / PhonePe / Paytm) -->
 <div id="upiModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.78); backdrop-filter:blur(6px); z-index:10000; align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this) closeUpiModal()">
-  <div style="background:#ffffff; color:#0f172a; width:100%; max-width:370px; border-radius:18px; padding:22px 20px; box-shadow:0 24px 50px rgba(0,0,0,0.45); text-align:center; position:relative; font-family:inherit;">
+  <div style="background:#ffffff; color:#0f172a; width:100%; max-width:360px; border-radius:18px; padding:24px 20px; box-shadow:0 24px 50px rgba(0,0,0,0.45); text-align:center; position:relative; font-family:inherit;">
     <button type="button" onclick="closeUpiModal()" style="position:absolute; top:12px; right:12px; background:#f1f5f9; border:none; width:30px; height:30px; border-radius:50%; font-size:16px; cursor:pointer; color:#475569; font-weight:bold;">×</button>
-    <div style="font-size:28px; margin-bottom:4px;">☕</div>
-    <h3 style="margin:0 0 4px 0; font-size:18px; color:#0f172a;">Buy Me a Chai</h3>
-    <p style="margin:0 0 14px 0; font-size:12.5px; color:#64748b; line-height:1.4;">If this free tool saved you time, support Javid Karathodi directly via UPI (Zero fees!).</p>
+    <div style="font-size:38px; margin-bottom:6px;">🍗</div>
+    <h3 style="margin:0 0 6px 0; font-size:18.5px; color:#0f172a;">Oru Mandhi-kku Ullathu!</h3>
+    <p style="margin:0 0 16px 0; font-size:12.5px; color:#64748b; line-height:1.45;">Ee app ningalkku upakarappettengil, oru Mandhi-kku ullathu ayachu thannu support cheyyam 😄 (Zero fees!)</p>
 
     <!-- Quick Amount Selection -->
-    <div style="display:flex; gap:8px; justify-content:center; margin-bottom:10px;">
-      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(10)" style="flex:1; padding:8px 0; border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:8px; font-weight:800; font-size:13.5px; cursor:pointer;">₹10</button>
-      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(20)" style="flex:1; padding:8px 0; border:1.5px solid #059669; background:#ecfdf5; color:#047857; border-radius:8px; font-weight:800; font-size:13.5px; cursor:pointer;">₹20</button>
-      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(50)" style="flex:1; padding:8px 0; border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:8px; font-weight:800; font-size:13.5px; cursor:pointer;">₹50</button>
-      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(100)" style="flex:1; padding:8px 0; border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:8px; font-weight:800; font-size:13.5px; cursor:pointer;">₹100</button>
+    <div style="display:flex; gap:7px; justify-content:center; margin-bottom:10px; flex-wrap:wrap;">
+      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(10)" style="flex:1; min-width:58px; padding:8px 0; border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:8px; font-weight:800; font-size:13px; cursor:pointer;">₹10</button>
+      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(20)" style="flex:1; min-width:58px; padding:8px 0; border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:8px; font-weight:800; font-size:13px; cursor:pointer;">₹20</button>
+      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(50)" style="flex:1; min-width:58px; padding:8px 0; border:1.5px solid #ea580c; background:#fff7ed; color:#c2410c; border-radius:8px; font-weight:800; font-size:13px; cursor:pointer;">₹50</button>
+      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(180)" style="flex:1; min-width:66px; padding:8px 0; border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:8px; font-weight:800; font-size:13px; cursor:pointer;">₹180</button>
     </div>
 
-    <input type="number" id="upiCustomAmount" value="20" min="1" placeholder="Custom amount (₹)" oninput="updateUpiLinks(this.value)" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; font-weight:700; text-align:center; margin-bottom:14px; outline:none;">
+    <input type="number" id="upiCustomAmount" value="50" min="1" placeholder="Custom amount (₹)" oninput="updateUpiLinks(this.value)" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; font-weight:700; text-align:center; margin-bottom:14px; outline:none;">
 
-    <!-- Dynamic QR Code -->
-    <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; display:inline-block; margin-bottom:12px;">
-      <img id="upiQrImg" src="" alt="UPI QR Code" style="width:180px; height:180px; display:block; border-radius:6px;">
-    </div>
-
-    <div style="font-size:12px; color:#475569; margin-bottom:12px;">
+    <div style="font-size:12.5px; color:#475569; margin-bottom:16px; background:#f8fafc; padding:9px 10px; border-radius:8px; border:1px solid #e2e8f0;">
       UPI ID: <strong id="upiIdText" style="color:#0f172a;">javidjavid95-1@oksbi</strong>
-      <button type="button" onclick="copyUpiId()" style="margin-left:6px; background:#e2e8f0; border:none; padding:2px 8px; border-radius:5px; font-size:11px; font-weight:700; cursor:pointer; color:#0f172a;">Copy</button>
+      <button type="button" onclick="copyUpiId()" style="margin-left:6px; background:#e2e8f0; border:none; padding:3px 9px; border-radius:5px; font-size:11px; font-weight:700; cursor:pointer; color:#0f172a;">Copy</button>
     </div>
 
-    <a id="upiPayBtn" href="#" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; background:linear-gradient(135deg, #2563eb, #1d4ed8); color:#fff; text-decoration:none; padding:11px; border-radius:10px; font-weight:800; font-size:14px; box-shadow:0 4px 12px rgba(37,99,235,0.3);">
-      📲 Pay ₹20 via GPay / PhonePe / UPI
+    <a id="upiPayBtn" href="#" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; background:linear-gradient(135deg, #f97316, #ea580c); color:#fff; text-decoration:none; padding:12px; border-radius:10px; font-weight:800; font-size:14px; box-shadow:0 4px 12px rgba(249,115,22,0.35);">
+      🍗 Send ₹50 via GPay / PhonePe / UPI
     </a>
   </div>
 </div>
@@ -1585,15 +1580,14 @@
     window.addEventListener('resize', fitAllHeaders);
   };
 
-  // ================= UPI SUPPORT / BUY ME A CHAI =================
-  // Replace javidjavid95-1@oksbi below with your actual GPay / PhonePe / Paytm UPI ID
+  // ================= UPI SUPPORT / ORU MANDHI-KKU ULLATHU =================
   const UPI_ID = "javidjavid95-1@oksbi";
   const UPI_PAYEE_NAME = "Javid Karathodi";
-  const UPI_NOTE = "Support for Calicut Mark Sheet App";
+  const UPI_NOTE = "Oru Mandhi-kku ullathu - Calicut Mark Sheet App";
 
   function openUpiModal() {
     document.getElementById('upiIdText').textContent = UPI_ID;
-    updateUpiLinks(document.getElementById('upiCustomAmount').value || 20);
+    updateUpiLinks(document.getElementById('upiCustomAmount').value || 50);
     document.getElementById('upiModal').style.display = 'flex';
   }
 
@@ -1605,9 +1599,9 @@
     document.getElementById('upiCustomAmount').value = amt;
     document.querySelectorAll('.upi-amt-btn').forEach(btn => {
       const isSelected = btn.textContent.trim() === `₹${amt}`;
-      btn.style.borderColor = isSelected ? '#059669' : '#cbd5e1';
-      btn.style.background = isSelected ? '#ecfdf5' : '#f8fafc';
-      btn.style.color = isSelected ? '#047857' : '#0f172a';
+      btn.style.borderColor = isSelected ? '#ea580c' : '#cbd5e1';
+      btn.style.background = isSelected ? '#fff7ed' : '#f8fafc';
+      btn.style.color = isSelected ? '#c2410c' : '#0f172a';
     });
     updateUpiLinks(amt);
   }
@@ -1620,9 +1614,8 @@
 
     document.getElementById('upiPayBtn').href = upiUri;
     document.getElementById('upiPayBtn').textContent = hasValidAmt
-      ? `📲 Pay ₹${amt} via GPay / PhonePe / UPI`
-      : `📲 Pay via GPay / PhonePe / UPI`;
-    document.getElementById('upiQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
+      ? `🍗 Send ₹${amt} via GPay / PhonePe / UPI`
+      : `🍗 Send via GPay / PhonePe / UPI`;
   }
 
   function copyUpiId() {
