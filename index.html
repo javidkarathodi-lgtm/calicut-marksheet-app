@@ -822,35 +822,47 @@
 <div class="developer-footer">
   <span>💻 Designed & Developed by <a href="https://in.linkedin.com/in/javidkarathodi" target="_blank" rel="noopener noreferrer" class="dev-name" style="text-decoration:none; border-bottom: 1px dashed #38bdf8;">Javid Karathodi</a></span>
   <span style="color:#475569;">|</span>
-  <button type="button" onclick="openUpiModal()" style="background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; border: none; padding: 7px 15px; border-radius: 999px; font-weight: 800; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 3px 10px rgba(249, 115, 22, 0.35);">🍗 Oru Mandhi-kku Ullathu</button>
+  <button type="button" onclick="openUpiModal()" style="background: linear-gradient(135deg, #f97316, #dc2626); color: #fff; border: none; padding: 5px 15px 5px 7px; border-radius: 999px; font-weight: 800; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 4px 14px rgba(234, 88, 12, 0.45); letter-spacing: 0.2px;"><img src="mandhi.jpg" alt="Mandhi" style="width:22px; height:22px; border-radius:50%; object-fit:cover; border:1.5px solid #fff;"> Oru Mandhi Treat!</button>
 </div>
 
-<!-- Fun UPI Mandhi Support Modal (No QR Code, Direct GPay / PhonePe / Paytm) -->
-<div id="upiModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.78); backdrop-filter:blur(6px); z-index:10000; align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this) closeUpiModal()">
-  <div style="background:#ffffff; color:#0f172a; width:100%; max-width:360px; border-radius:18px; padding:24px 20px; box-shadow:0 24px 50px rgba(0,0,0,0.45); text-align:center; position:relative; font-family:inherit;">
-    <button type="button" onclick="closeUpiModal()" style="position:absolute; top:12px; right:12px; background:#f1f5f9; border:none; width:30px; height:30px; border-radius:50%; font-size:16px; cursor:pointer; color:#475569; font-weight:bold;">×</button>
-    <div style="font-size:38px; margin-bottom:6px;">🍗</div>
-    <h3 style="margin:0 0 6px 0; font-size:18.5px; color:#0f172a;">Oru Mandhi-kku Ullathu!</h3>
-    <p style="margin:0 0 16px 0; font-size:12.5px; color:#64748b; line-height:1.45;">Ee app ningalkku upakarappettengil, oru Mandhi-kku ullathu ayachu thannu support cheyyam 😄 (Zero fees!)</p>
+<!-- Attractive & Funny Mandhi Treat Modal (UPI ID Hidden, Direct GPay / PhonePe) -->
+<div id="upiModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.82); backdrop-filter:blur(8px); z-index:10000; align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this) closeUpiModal()">
+  <div style="background:linear-gradient(180deg, #fff7ed 0%, #ffffff 38%); color:#0f172a; width:100%; max-width:365px; border-radius:22px; padding:26px 22px 22px; box-shadow:0 28px 60px rgba(0,0,0,0.5); text-align:center; position:relative; font-family:inherit; border:2px solid #fed7aa;">
+    <button type="button" onclick="closeUpiModal()" style="position:absolute; top:12px; right:12px; background:#ffedd5; border:none; width:30px; height:30px; border-radius:50%; font-size:17px; cursor:pointer; color:#9a3412; font-weight:bold;">×</button>
+    
+    <img src="mandhi.jpg" alt="Mandhi Treat" style="width:82px; height:82px; border-radius:50%; object-fit:cover; border:3px solid #fdba74; box-shadow:0 6px 16px rgba(234,88,12,0.28); margin:0 auto 10px auto; display:block;">
+    <h3 style="margin:0 0 6px 0; font-size:20px; font-weight:900; color:#9a3412; letter-spacing:-0.2px;">Visappu Maaran Oru Mandhi!</h3>
+    <p style="margin:0 0 16px 0; font-size:12.8px; color:#475569; line-height:1.5;">Mark okke ezhuthi kaimuval aayille? Ee app ningalkku samayam laabhichenkil, <strong style="color:#c2410c;">developer-nu oru Mandhi-kku ullathu</strong> ayachu kodukkam! 😄</p>
 
-    <!-- Quick Amount Selection -->
-    <div style="display:flex; gap:7px; justify-content:center; margin-bottom:10px; flex-wrap:wrap;">
-      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(10)" style="flex:1; min-width:58px; padding:8px 0; border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:8px; font-weight:800; font-size:13px; cursor:pointer;">₹10</button>
-      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(20)" style="flex:1; min-width:58px; padding:8px 0; border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:8px; font-weight:800; font-size:13px; cursor:pointer;">₹20</button>
-      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(50)" style="flex:1; min-width:58px; padding:8px 0; border:1.5px solid #ea580c; background:#fff7ed; color:#c2410c; border-radius:8px; font-weight:800; font-size:13px; cursor:pointer;">₹50</button>
-      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(180)" style="flex:1; min-width:66px; padding:8px 0; border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a; border-radius:8px; font-weight:800; font-size:13px; cursor:pointer;">₹180</button>
+    <!-- Fun Mandhi Menu Selection -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(20, 'Extra Mayonnaise')" style="padding:10px 8px; border:1.5px solid #fed7aa; background:#fff; color:#0f172a; border-radius:12px; font-weight:800; font-size:12.5px; cursor:pointer; transition:all 0.15s;">
+        <span style="display:block; font-size:16px; margin-bottom:2px;">🥣 ₹20</span>
+        <span style="font-size:10.5px; color:#64748b; font-weight:600;">Extra Mayonnaise</span>
+      </button>
+      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(50, 'Alfaham Leg Piece')" style="padding:10px 8px; border:2px solid #ea580c; background:#fff7ed; color:#c2410c; border-radius:12px; font-weight:800; font-size:12.5px; cursor:pointer; transition:all 0.15s; box-shadow:0 3px 8px rgba(234,88,12,0.18);">
+        <span style="display:block; font-size:16px; margin-bottom:2px;">🔥 ₹50</span>
+        <span style="font-size:10.5px; color:#c2410c; font-weight:700;">Oru Sulaimani &amp; Puff</span>
+      </button>
+      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(120, 'Half Rice + Gravy')" style="padding:10px 8px; border:1.5px solid #fed7aa; background:#fff; color:#0f172a; border-radius:12px; font-weight:800; font-size:12.5px; cursor:pointer; transition:all 0.15s;">
+        <span style="display:block; font-size:16px; margin-bottom:2px;">🍛 ₹120</span>
+        <span style="font-size:10.5px; color:#64748b; font-weight:600;">Kuzhi Mandhi Rice</span>
+      </button>
+      <button type="button" class="upi-amt-btn" onclick="selectUpiAmount(180, 'Quarter Mandhi')" style="padding:10px 8px; border:1.5px solid #fed7aa; background:#fff; color:#0f172a; border-radius:12px; font-weight:800; font-size:12.5px; cursor:pointer; transition:all 0.15s;">
+        <span style="display:block; font-size:16px; margin-bottom:2px;">🍗 ₹180</span>
+        <span style="font-size:10.5px; color:#64748b; font-weight:600;">Quarter Mandhi!</span>
+      </button>
     </div>
 
-    <input type="number" id="upiCustomAmount" value="50" min="1" placeholder="Custom amount (₹)" oninput="updateUpiLinks(this.value)" style="width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; font-weight:700; text-align:center; margin-bottom:14px; outline:none;">
-
-    <div style="font-size:12.5px; color:#475569; margin-bottom:16px; background:#f8fafc; padding:9px 10px; border-radius:8px; border:1px solid #e2e8f0;">
-      UPI ID: <strong id="upiIdText" style="color:#0f172a;">javidjavid95-1@oksbi</strong>
-      <button type="button" onclick="copyUpiId()" style="margin-left:6px; background:#e2e8f0; border:none; padding:3px 9px; border-radius:5px; font-size:11px; font-weight:700; cursor:pointer; color:#0f172a;">Copy</button>
+    <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px; background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:10px; padding:6px 12px;">
+      <span style="font-size:12px; font-weight:700; color:#64748b; white-space:nowrap;">Ishtamulla ₹ :</span>
+      <input type="number" id="upiCustomAmount" value="50" min="1" placeholder="Amount" oninput="updateUpiLinks(this.value, 'Mandhi Treat')" style="width:100%; border:none; background:transparent; font-size:15px; font-weight:800; color:#0f172a; text-align:right; outline:none;">
     </div>
 
-    <a id="upiPayBtn" href="#" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; background:linear-gradient(135deg, #f97316, #ea580c); color:#fff; text-decoration:none; padding:12px; border-radius:10px; font-weight:800; font-size:14px; box-shadow:0 4px 12px rgba(249,115,22,0.35);">
-      🍗 Send ₹50 via GPay / PhonePe / UPI
+    <a id="upiPayBtn" href="#" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; background:linear-gradient(135deg, #f97316, #dc2626); color:#fff; text-decoration:none; padding:13px; border-radius:12px; font-weight:800; font-size:14.5px; box-shadow:0 6px 16px rgba(234,88,12,0.38);">
+      🍗 Send ₹50 Treat via GPay / PhonePe
     </a>
+    <div style="font-size:11px; color:#94a3b8; margin-top:10px; font-weight:600;">GPay • PhonePe • Paytm (Direct &amp; Zero Fees)</div>
   </div>
 </div>
 
@@ -1580,14 +1592,13 @@
     window.addEventListener('resize', fitAllHeaders);
   };
 
-  // ================= UPI SUPPORT / ORU MANDHI-KKU ULLATHU =================
+  // ================= FUN MANDHI TREAT MODAL (UPI ID HIDDEN) =================
   const UPI_ID = "javidjavid95-1@oksbi";
   const UPI_PAYEE_NAME = "Javid Karathodi";
-  const UPI_NOTE = "Oru Mandhi-kku ullathu - Calicut Mark Sheet App";
+  let currentTreatLabel = "Oru Sulaimani & Puff";
 
   function openUpiModal() {
-    document.getElementById('upiIdText').textContent = UPI_ID;
-    updateUpiLinks(document.getElementById('upiCustomAmount').value || 50);
+    updateUpiLinks(document.getElementById('upiCustomAmount').value || 50, currentTreatLabel);
     document.getElementById('upiModal').style.display = 'flex';
   }
 
@@ -1595,35 +1606,30 @@
     document.getElementById('upiModal').style.display = 'none';
   }
 
-  function selectUpiAmount(amt) {
+  function selectUpiAmount(amt, label) {
+    currentTreatLabel = label || "Mandhi Treat";
     document.getElementById('upiCustomAmount').value = amt;
     document.querySelectorAll('.upi-amt-btn').forEach(btn => {
-      const isSelected = btn.textContent.trim() === `₹${amt}`;
-      btn.style.borderColor = isSelected ? '#ea580c' : '#cbd5e1';
-      btn.style.background = isSelected ? '#fff7ed' : '#f8fafc';
+      const isSelected = btn.textContent.includes(`₹${amt}`);
+      btn.style.border = isSelected ? '2px solid #ea580c' : '1.5px solid #fed7aa';
+      btn.style.background = isSelected ? '#fff7ed' : '#fff';
       btn.style.color = isSelected ? '#c2410c' : '#0f172a';
+      btn.style.boxShadow = isSelected ? '0 3px 8px rgba(234,88,12,0.18)' : 'none';
     });
-    updateUpiLinks(amt);
+    updateUpiLinks(amt, currentTreatLabel);
   }
 
-  function updateUpiLinks(rawAmt) {
+  function updateUpiLinks(rawAmt, label) {
     const amt = parseFloat(rawAmt);
     const hasValidAmt = !isNaN(amt) && amt > 0;
     const amParam = hasValidAmt ? `&am=${amt}` : '';
-    const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&cu=INR${amParam}&tn=${encodeURIComponent(UPI_NOTE)}`;
+    const note = label ? `${label} - Calicut Mark Sheet App` : "Oru Mandhi Treat - Calicut Mark Sheet App";
+    const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_PAYEE_NAME)}&cu=INR${amParam}&tn=${encodeURIComponent(note)}`;
 
     document.getElementById('upiPayBtn').href = upiUri;
     document.getElementById('upiPayBtn').textContent = hasValidAmt
-      ? `🍗 Send ₹${amt} via GPay / PhonePe / UPI`
-      : `🍗 Send via GPay / PhonePe / UPI`;
-  }
-
-  function copyUpiId() {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(UPI_ID).then(() => alert(`UPI ID copied: ${UPI_ID}`));
-    } else {
-      alert(`UPI ID: ${UPI_ID}`);
-    }
+      ? `🍗 Send ₹${amt} Treat via GPay / PhonePe`
+      : `🍗 Send Treat via GPay / PhonePe`;
   }
 </script>
 
